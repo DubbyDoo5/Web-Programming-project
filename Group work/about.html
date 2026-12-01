@@ -1,0 +1,215 @@
+<!--
+  Group Assignment: CIT2011 - Web Programming
+  Chosen School: St. Theresa Preparatory School (61 1/2 Deanery Road, Kingston 3, Jamaica)
+  Group Members:
+  1. Cardia Brady - 2401424 - Lab Time: Thursday @ 1-3
+  2. [Member 2 Name] - [ID#] - [Lab Day/Time]
+  3. [Member 3 Name] - [ID#] - [Lab Day/Time]
+  4. [Member 4 Name] - [ID#] - [Lab Day/Time]
+  5. [Member 5 Name] - [ID#] - [Lab Day/Time]
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="About St. Theresa Preparatory School - History, Mission, Vision, and Faculty">
+    <title>About Us | St. Theresa Preparatory School</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/main.js" defer></script>
+</head>
+<body>
+    <header class="site-header">
+        <nav class="navbar container">
+            <a href="index.html" class="brand">
+                <span class="brand-logo">ST</span>
+                <span class="brand-text">
+                    <strong>ST. THERESA</strong>
+                    <small>PREP SCHOOL</small>
+                </span>
+            </a>
+
+            <button class="menu-toggle" id="menuToggle" aria-label="Open navigation" aria-expanded="false">
+                &#9776;
+            </button>
+
+            <ul class="nav-links" id="navLinks">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html" class="active">About Us</a></li>
+                <li><a href="contact.html">Contact Us</a></li>
+                <li><a href="viewer.html">Student Lookup</a></li>
+                <li><a href="login.html" class="login-link">Portal Login</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="container hero-content">
+                <div class="hero-text">
+                    <span class="eyebrow">GET TO KNOW US</span>
+                    <h1>
+                        Our Story
+                        <span>Our Community</span>
+                    </h1>
+                    <p>Discover the educational heritage and values of St. Theresa Preparatory School.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="introduction container">
+            <div class="section-heading">
+                <span class="eyebrow">OUR HISTORY</span>
+                <h2>Learning and Growing Since 1953</h2>
+                <p>
+                    St. Theresa Preparatory School is a Roman Catholic institution located at 61 1/2 Deanery Road
+                    in Kingston 3, Jamaica. Established in 1953, the school has built a strong tradition of excellence
+                    in primary education, moral character, and holistic student development across Grades 1 to 6.
+                </p>
+            </div>
+        </section>
+
+        <section class="quick-access">
+            <div class="container">
+                <div class="section-heading">
+                    <span class="eyebrow">WHAT GUIDES US</span>
+                    <h2>Our Mission and Vision</h2>
+                </div>
+
+                <div class="access-grid two-col">
+                    <article class="access-card">
+                        <span class="access-icon">&#127919;</span>
+                        <h3>Our Mission</h3>
+                        <p>
+                            To provide a nurturing, disciplined learning environment that encourages every child
+                            to grow academically, personally, spiritually, and physically.
+                        </p>
+                    </article>
+
+                    <article class="access-card">
+                        <span class="access-icon">&#127775;</span>
+                        <h3>Our Vision</h3>
+                        <p>
+                            To nurture responsible, compassionate, and knowledgeable students who will make
+                            meaningful contributions to Jamaica and the wider world.
+                        </p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section class="introduction container">
+            <div class="section-heading">
+                <span class="eyebrow">OUR VALUES</span>
+                <h2>What Makes Us Special</h2>
+            </div>
+
+            <div class="access-grid">
+                <article class="access-card">
+                    <span class="access-icon">&#129309;</span>
+                    <h3>Respect</h3>
+                    <p>Showing kindness, courtesy, and dignity to everyone around you.</p>
+                </article>
+                <article class="access-card">
+                    <span class="access-icon">&#128214;</span>
+                    <h3>Knowledge</h3>
+                    <p>Cultivating curiosity and a lifelong love for learning.</p>
+                </article>
+                <article class="access-card">
+                    <span class="access-icon">&#127963;</span>
+                    <h3>Community</h3>
+                    <p>Working together as students, parents, teachers, and parish.</p>
+                </article>
+                <article class="access-card">
+                    <span class="access-icon">&#9733;</span>
+                    <h3>Integrity</h3>
+                    <p>Demonstrating accountability and an honest, principled demeanour.</p>
+                </article>
+            </div>
+        </section>
+
+        <section class="quick-access">
+            <div class="container">
+                <div class="section-heading">
+                    <span class="eyebrow">ACADEMICS</span>
+                    <h2>Growing Through Education</h2>
+                    <p>St. Theresa provides structured primary education for students in Grades 1-6.</p>
+                </div>
+
+                <div class="highlights static-highlights">
+                    <div class="highlight-card yellow">
+                        <h2>1-2</h2>
+                        <p>Lower Prep</p>
+                    </div>
+                    <div class="highlight-card coral">
+                        <h2>3-4</h2>
+                        <p>Middle Prep</p>
+                    </div>
+                    <div class="highlight-card green">
+                        <h2>5-6</h2>
+                        <p>Upper Prep (PEP)</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="introduction container" id="faculty">
+            <div class="section-heading">
+                <span class="eyebrow">OUR FACULTY</span>
+                <h2>Master Teacher Directory</h2>
+                <p>Dedicated educators guiding our students across core primary subjects.</p>
+            </div>
+
+            <div class="table-wrap">
+                <table class="directory-table">
+                    <thead>
+                        <tr>
+                            <th>Teacher Name</th>
+                            <th>Assigned Subject</th>
+                            <th>Grade Levels</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Mrs. Marcia Campbell</td>
+                            <td>Mathematics</td>
+                            <td>Grades 1 - 6</td>
+                        </tr>
+                        <tr>
+                            <td>Ms. Nadine Brown</td>
+                            <td>Language Arts</td>
+                            <td>Grades 1 - 6</td>
+                        </tr>
+                        <tr>
+                            <td>Mr. Devon Clarke</td>
+                            <td>Science</td>
+                            <td>Grades 3 - 6</td>
+                        </tr>
+                        <tr>
+                            <td>Mrs. Camille Reid</td>
+                            <td>Social Studies</td>
+                            <td>Grades 3 - 6</td>
+                        </tr>
+                        <tr>
+                            <td>Ms. Sasha-Gaye Gordon</td>
+                            <td>Religious Education &amp; Civics</td>
+                            <td>Grades 1 - 6</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container footer-content">
+            <div>
+                <h2>St. Theresa Prep School</h2>
+                <p>Veritas, Truth</p>
+            </div>
+            <p>61 1/2 Deanery Road, Kingston 3, Jamaica</p>
+            <p class="copyright">&copy; 2026 St. Theresa Prep School. All rights reserved.</p>
+        </div>
+    </footer>
+</body>
+</html>

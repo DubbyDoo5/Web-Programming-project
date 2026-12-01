@@ -1,0 +1,242 @@
+<!--
+  Group Assignment: CIT2011 - Web Programming
+  Chosen School: St. Theresa Preparatory School (61 1/2 Deanery Road, Kingston 3, Jamaica)
+  Group Members:
+  1. Cardia Brady - 2401424 - Lab Time: Thursday @ 1-3
+  2. [Member 2 Name] - [ID#] - [Lab Day/Time]
+  3. [Member 3 Name] - [ID#] - [Lab Day/Time]
+  4. [Member 4 Name] - [ID#] - [Lab Day/Time]
+  5. [Member 5 Name] - [ID#] - [Lab Day/Time]
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Administrator Portal | St. Theresa Preparatory School">
+    <title>Administration | St. Theresa Preparatory School</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/admin.js" defer></script>
+    <script src="js/finance.js" defer></script>
+</head>
+<body>
+    <header class="dashboard-header">
+        <div>
+            <h2>St. Theresa Prep School</h2>
+            <p>Administrator Portal</p>
+        </div>
+        <button type="button" id="adminLogoutBtn" class="logout-btn">Logout</button>
+    </header>
+
+    <div class="dashboard-container">
+        <aside class="dashboard-sidebar">
+            <h3>Admin Menu</h3>
+            <nav>
+                <a href="#overview" class="active">Dashboard Overview</a>
+                <a href="#registry">Student Registry</a>
+                <a href="#academic-matrix">Academic Matrix</a>
+                <a href="#finance">Financial Ledger</a>
+                <a href="viewer.html">Read-Only Matrix</a>
+                <a href="index.html">Public Home</a>
+            </nav>
+        </aside>
+
+        <main class="dashboard-content">
+            <section id="overview">
+                <h1>Welcome, Administrator</h1>
+                <p>Manage student enrollment, academic records, and tuition ledgers for St. Theresa Prep.</p>
+
+                <div class="dashboard-cards">
+                    <div class="dashboard-card">
+                        <h3>Registered Students</h3>
+                        <p id="totalStudents">0</p>
+                    </div>
+                    <div class="dashboard-card">
+                        <h3>Total Teachers</h3>
+                        <p>25</p>
+                    </div>
+                    <div class="dashboard-card">
+                        <h3>Grade Levels</h3>
+                        <p>1 - 6</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Student 3: Student Registry -->
+            <section id="registry" class="dashboard-activity">
+                <h2>Student Registry</h2>
+                <p id="registryMessage" role="status"></p>
+
+                <div id="registryContent" hidden>
+                    <form id="studentForm" onsubmit="saveStudent(event)">
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="studentId">Student ID</label>
+                                <input type="text" id="studentId" required pattern="[A-Za-z0-9]{1,20}" maxlength="20" placeholder="ST001">
+                            </div>
+
+                            <div class="form-group">
+                                <label for="firstName">First Name</label>
+                                <input type="text" id="firstName" required maxlength="60" placeholder="John">
+                            </div>
+
+                            <div class="form-group">
+                                <label for="lastName">Last Name</label>
+                                <input type="text" id="lastName" required maxlength="60" placeholder="Brown">
+                            </div>
+
+                            <div class="form-group">
+                                <label for="gradeLevel">Grade Level</label>
+                                <select id="gradeLevel" required>
+                                    <option value="">Select grade</option>
+                                    <option value="1">Grade 1</option>
+                                    <option value="2">Grade 2</option>
+                                    <option value="3">Grade 3</option>
+                                    <option value="4">Grade 4</option>
+                                    <option value="5">Grade 5</option>
+                                    <option value="6">Grade 6</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="semester">Semester / Academic Period</label>
+                                <input type="text" id="semester" required maxlength="40" placeholder="2026/27 - Semester 1">
+                            </div>
+
+                            <div class="form-group">
+                                <label for="guardianEmail">Guardian Email</label>
+                                <input type="email" id="guardianEmail" required maxlength="120" placeholder="guardian@example.com">
+                            </div>
+                        </div>
+
+                        <button type="submit" id="saveButton">Register Student</button>
+                        <button type="button" class="secondary" onclick="clearStudentForm()">Clear / Cancel Edit</button>
+                    </form>
+
+                    <h3>Manage Students</h3>
+                    <div class="form-grid filters">
+                        <div class="form-group">
+                            <label for="searchStudent">Search Name or ID</label>
+                            <input type="search" id="searchStudent" oninput="displayStudents()" placeholder="Search students">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="filterSemester">Filter by Semester</label>
+                            <select id="filterSemester" onchange="displayStudents()">
+                                <option value="">All semesters</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="table-wrap">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Name</th>
+                                    <th>Grade</th>
+                                    <th>Semester</th>
+                                    <th>Guardian Email</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="studentTable"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Academic Matrix Overview -->
+            <section id="academic-matrix" class="dashboard-activity">
+                <h2>Academic Matrix</h2>
+                <p>Overview of standardized student grades recorded across subjects.</p>
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Student ID</th>
+                                <th>Student Name</th>
+                                <th>Grade</th>
+                                <th>Subject</th>
+                                <th>Assessment (%)</th>
+                                <th>Examination (%)</th>
+                                <th>Overall (%)</th>
+                            </tr>
+                        </thead>
+                        <tbody id="adminGradesTable"></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Student 5: Financial Ledger -->
+            <section class="dashboard-activity" id="finance">
+                <h2>Financial Ledger</h2>
+                <p>Record and view student tuition payments.</p>
+
+                <div class="dashboard-cards">
+                    <div class="dashboard-card">
+                        <h3>Total Tuition</h3>
+                        <p id="totalTuition">JMD $0</p>
+                    </div>
+
+                    <div class="dashboard-card">
+                        <h3>Total Paid</h3>
+                        <p id="totalPaid">JMD $0</p>
+                    </div>
+
+                    <div class="dashboard-card">
+                        <h3>Outstanding</h3>
+                        <p id="totalBalance">JMD $0</p>
+                    </div>
+                </div>
+
+                <h3>Record a Payment</h3>
+                <form id="paymentForm" class="finance-form">
+                    <label for="feeStudent">Student</label>
+                    <select id="feeStudent" required>
+                        <option value="">Select a student</option>
+                    </select>
+
+                    <label for="paymentAmount">Payment Amount (JMD)</label>
+                    <input type="number" id="paymentAmount" min="1" step="0.01" placeholder="Enter amount" required>
+
+                    <button type="submit">Record Payment</button>
+                </form>
+
+                <p id="paymentMessage" role="status" aria-live="polite"></p>
+
+                <h3>Financial Records</h3>
+                <div class="finance-controls">
+                    <input type="search" id="financeSearch" placeholder="Search by ID, name, or grade">
+
+                    <select id="statusFilter">
+                        <option value="">All Statuses</option>
+                        <option value="Paid">Paid</option>
+                        <option value="Pending">Pending</option>
+                        <option value="Outstanding">Outstanding</option>
+                    </select>
+
+                    <button type="button" id="printReport">Print Report</button>
+                </div>
+
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Name</th>
+                                <th>Grade</th>
+                                <th>Tuition</th>
+                                <th>Paid</th>
+                                <th>Balance</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="financeTable"></tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+    </div>
+</body>
+</html>
